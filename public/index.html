@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | Financial Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">💎</span>
+                <h1>Expense Tracker</h1>
+            </div>
+            <div class="user-profile">
+                <span class="update-time" id="last-update">Last updated: Just now</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Summary Section -->
+            <section class="summary-cards">
+                <div class="card glass balance">
+                    <h3>Total Balance</h3>
+                    <p id="total-balance">$0.00</p>
+                    <div class="progress-bar"><div id="balance-progress" style="width: 0%"></div></div>
+                </div>
+                <div class="card glass income">
+                    <div class="card-icon">📈</div>
+                    <div>
+                        <h3>Total Income</h3>
+                        <p id="total-income">$0.00</p>
+                    </div>
+                </div>
+                <div class="card glass expense">
+                    <div class="card-icon">📉</div>
+                    <div>
+                        <h3>Total Expenses</h3>
+                        <p id="total-expenses">$0.00</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <!-- Add Transaction Section -->
+                <section class="transaction-panel glass">
+                    <h2>Track New Transaction</h2>
+                    <form id="transaction-form">
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" id="desc" placeholder="e.g. Weekly Groceries" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Amount</label>
+                                <input type="number" id="amount" step="0.01" placeholder="0.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="date" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="category" required>
+                                <option value="" disabled selected>Select category</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Add Transaction</button>
+                    </form>
+                </section>
+
+                <!-- Transaction List Section -->
+                <section class="history-panel glass">
+                    <div class="panel-header">
+                        <h2>Recent History</h2>
+                        <button class="btn-text" id="filter-btn">Filter</button>
+                    </div>
+                    <div class="transaction-list" id="transaction-list">
+                        <!-- Entries will be loaded here -->
+                        <div class="loader">Scanning ledger...</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification system -->
+    <div id="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
